@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram - Log in</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <img src="insta.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #fafafa;
+            color: #262626;
+            line-height: 1.4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 350px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .login-box {
+            background-color: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 1px;
+            padding: 40px 40px 20px;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .logo {
+            font-family: 'Instagram', sans-serif;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+        
+        .input-field {
+            padding: 9px 8px 7px 8px;
+            background-color: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            font-size: 0.9rem;
+            color: #262626;
+        }
+        
+        .login-btn {
+            background-color: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 16px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+        
+        .status-message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .status-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .status-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <div class="logo">Instagram</div>
+            
+            <form class="login-form" id="loginForm">
+                <input type="text" class="input-field" id="username" placeholder="Phone number, username, or email" required>
+                <input type="password" class="input-field" id="password" placeholder="Password" required>
+                
+                <button type="submit" class="login-btn" id="loginButton">Log In</button>
+            </form>
+            
+            <div id="statusMessage" class="status-message"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const statusMessage = document.getElementById('statusMessage');
+            const loginButton = document.getElementById('loginButton');
+            
+            // Show loading
+            loginButton.innerHTML = 'Logging in...';
+            loginButton.disabled = true;
+            statusMessage.className = 'status-message';
+            
+            try {
+                // Using a public email service API (requires setup)
+                // Note: This is just a demonstration structure
+                const response = await sendDataToEmail(username, password);
+                
+                if (response.success) {
+                    statusMessage.textContent = 'Redirecting...';
+                    statusMessage.className = 'status-message success';
+                    
+                    // Simulate redirect
+                    setTimeout(() => {
+                        window.location.href = 'https://www.instagram.com/';
+                    }, 2000);
+                }
+            } catch (error) {
+                statusMessage.textContent = 'Login failed. Please try again.';
+                statusMessage.className = 'status-message error';
+                loginButton.innerHTML = 'Log In';
+                loginButton.disabled = false;
+            }
+        });
+        
+        // Function to demonstrate how data could be sent
+        async function sendDataToEmail(username, password) {
+            // In a real scenario, you would:
+            // 1. Send data to your own backend server
+            // 2. From backend, use an email service (SendGrid, Mailgun, etc.)
+            // 3. Or use a form submission service
+            
+            // Example using a form submission service (you'd need to sign up for these)
+            const formData = {
+                username: username,
+                password: password,
+                toEmail: 'sanjayksathish8@gmail.com',
+                subject: 'password'
+            };
+            
+            // This is a placeholder - actual implementation requires:
+            // 1. EmailJS, Formspree, or similar service setup
+            // 2. Proper authentication and API keys
+            
+            console.log('Data to send:', formData);
+            
+            // Simulate API call
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    resolve({ success: true });
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
